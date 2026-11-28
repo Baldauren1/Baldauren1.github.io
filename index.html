@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaman Baldauren · Software Engineer</title>
+<meta name="description" content="Software Engineering student: Flutter, Dart, Kotlin, JavaScript, Python, C++ and OpenGL. Projects, skills and contacts.">
+<style>
+:root{
+  --bg:#05070d; --card:#0c1220; --card2:#0f172a; --line:#1c2a44;
+  --text:#e6edf3; --muted:#8b9bb4; --acc:#2a7fff; --acc2:#a78bfa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(42,127,255,.16),transparent 60%);z-index:0}
+main{position:relative;z-index:1}
+a{color:var(--acc);text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 6vw;background:rgba(5,7,13,.6);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{color:var(--text);font-weight:700}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+nav a:not(.logo){color:var(--muted);font-size:.95rem;transition:color .2s}
+nav a:hover,nav a.active{color:var(--text)}
+@media (max-width:520px){nav ul{display:none}}
+section{padding:110px 6vw 40px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.eyebrow,.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc);font-size:.85rem;margin:0 0 6px}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;margin:.2em 0;background:linear-gradient(90deg,#fff,#7fbcff 50%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:2rem;margin:0 0 8px}
+.role{font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 14px;min-height:2.2em}
+.role .word{color:var(--acc2)}
+.cursor{color:var(--acc);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.muted{color:var(--muted);max-width:640px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{padding:12px 22px;border:1px solid var(--line);border-radius:10px;color:var(--text);display:inline-block;transition:transform .25s,border-color .25s,background .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:hover{background:#3b8bff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 26px}
+.filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:.92rem;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{display:block;position:relative;background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--text);transition:transform .15s ease-out,border-color .3s,box-shadow .3s;will-change:transform}
+.card:hover{border-color:var(--acc);box-shadow:0 12px 40px -12px rgba(42,127,255,.45)}
+.card[hidden]{display:none}
+.card h3{margin:10px 0 8px;font-size:1.2rem}
+.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.card .link{display:inline-block;margin-top:14px;font-size:.92rem;color:var(--acc)}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted);background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .3s,transform .3s}
+.skill:hover{border-color:var(--acc2);transform:translateY(-3px)}
+.skill h4{margin:10px 0 10px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="glow"></div>
+
+<nav>
+  <a class="logo" href="#top">Zaman Baldauren</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#coursework">Coursework</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="top" class="hero">
+    <p class="eyebrow">// Software Engineering · Astana IT University</p>
+    <h1>Zaman Baldauren</h1>
+    <p class="role">I build <span class="word" id="typed"></span><span class="cursor">|</span></p>
+    <p class="muted">3rd-year student building mobile and web apps. I'm also learning computer graphics, DevOps basics and Android development. Looking for an internship where I can work on real products.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="https://github.com/Baldauren1" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <p class="kicker">01 · Projects</p>
+    <h2>Selected work</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-cat="all">All</button>
+      <button data-cat="mobile">Mobile</button>
+      <button data-cat="web">Web</button>
+      <button data-cat="graphics">Graphics</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <p class="kicker">02 · Skills</p>
+    <h2>What I work with</h2>
+    <p class="muted">Most of this comes from courses and team projects. The label shows how I learned it.</p>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <section id="coursework" class="reveal">
+    <p class="kicker">03 · Coursework</p>
+    <h2>Courses and in progress</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">In progress</span>
+        <h3>Computer Graphics</h3>
+        <p>C++ and OpenGL scenes with GLSL shaders, built with CMake. Publishing soon.</p>
+        <div class="tags"><span>C++</span><span>OpenGL</span><span>GLSL</span><span>CMake</span></div>
+      </div>
+      <div class="card">
+        <span class="badge">In progress</span>
+        <h3>SRE course</h3>
+        <p>Grafana dashboards, Terraform configurations and Docker Compose stacks. Publishing soon.</p>
+        <div class="tags"><span>Grafana</span><span>Terraform</span><span>Docker Compose</span></div>
+      </div>
+      <div class="card">
+        <span class="badge">Coursework</span>
+        <h3>Blockchain course</h3>
+        <p>ERC-20 governance token with vesting and quadratic voting, tested with Foundry.</p>
+        <div class="tags"><span>Solidity</span><span>Foundry</span></div>
+        <a class="link" href="https://github.com/Baldauren1/dao-governance" target="_blank" rel="noopener">View repository →</a>
+      </div>
+      <div class="card">
+        <span class="badge">Coursework</span>
+        <h3>Algorithms in Java</h3>
+        <p>Data structures and algorithms, including minimum spanning trees and Boyer-Moore search.</p>
+        <div class="tags"><span>Java</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <p class="kicker">04 · Contact</p>
+    <h2>Let's work together</h2>
+    <p class="muted">Open to internships in mobile development (Flutter, Kotlin), web and graphics.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:baldaurenzaman678@gmail.com">Email</a>
+      <a class="btn" href="https://t.me/bdnzn" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" href="https://github.com/Baldauren1" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Zaman Baldauren · Astana, KZ</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+/* DATA */
+  
+const projects = [
+  { title: 'CineScope', cat: 'mobile', level: 'Projects',
+    desc: 'Movie discovery app built by reworking a food-app template. Detailed pages, trending lists and reviews. Mobile and web.',
+    tags: ['Flutter', 'Dart'], url: 'https://github.com/Baldauren1/cinescope-crossp-' },
+  { title: 'Movie Website', cat: 'web', level: 'Projects',
+    desc: 'Full-stack app with JWT auth, a REST API, review CRUD and TMDB integration.',
+    tags: ['Node.js', 'Express', 'MongoDB'], url: 'https://github.com/Baldauren1/webback_final_movie' },
+  { title: 'Weather App', cat: 'mobile', level: 'Projects',
+    desc: 'Android weather app with MVVM, Firebase login, Realtime Database and favorite cities.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Firebase'], url: 'https://github.com/Baldauren1/weaterapp_mba-dev' },
+  { title: 'Caspian Monitoring', cat: 'web', level: 'Team project',
+    desc: 'Hackathon team project for environmental monitoring. My part: frontend and UI improvements.',
+    tags: ['Python', 'Flask', 'JavaScript', 'Leaflet.js'], url: 'https://github.com/Farida2025/Caspian-Monitoring-System' },
+  { title: 'CGF Final Project', cat: 'graphics', level: 'Team project',
+    desc: 'Team computer graphics project. My part: procedural stage geometry and a cross-platform CMake and OpenGL setup.',
+    tags: ['C++', 'OpenGL', 'CMake'], url: 'https://github.com/ZhekaGila/CGF_Final_Project' }
+];
+
+const skills = [
+  { group: 'Mobile', items: ['Flutter', 'Dart', 'Kotlin (Android)'], level: 'Projects' },
+  { group: 'Web', items: ['JavaScript', 'HTML & CSS', 'Node.js', 'Express'], level: 'Projects' },
+  { group: 'Backend & data', items: ['Python', 'Flask', 'MongoDB', 'PostgreSQL', 'SQLite'], level: 'Team project' },
+  { group: 'Graphics', items: ['C++', 'OpenGL', 'GLSL', 'CMake'], level: 'Coursework' },
+  { group: 'DevOps', items: ['Docker Compose', 'Grafana', 'Terraform'], level: 'Coursework' },
+  { group: 'Web3', items: ['Solidity', 'Foundry'], level: 'Coursework' },
+  { group: 'Tools', items: ['Git', 'GitHub', 'Postman'], level: 'Daily use' }
+];
+const levelColor = { 'Projects': '#22c55e', 'Team project': '#60a5fa', 'Coursework': '#a78bfa', 'Daily use': '#f59e0b' };
+
+/*   RENDER   */
+document.getElementById('grid').innerHTML = projects.map(p => `
+  <a class="card" data-cat="${p.cat}" href="${p.url}" target="_blank" rel="noopener">
+    <span class="badge">${p.level}</span>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    <span class="link">Open repository →</span>
+  </a>`).join('');
+
+document.getElementById('skillGrid').innerHTML = skills.map(s => `
+  <div class="skill">
+    <span class="badge" style="color:${levelColor[s.level]}">${s.level}</span>
+    <h4>${s.group}</h4>
+    <div class="tags">${s.items.map(i => `<span>${i}</span>`).join('')}</div>
+  </div>`).join('');
+
+/*   INTERACTIONS   */
+
+// 1. Typing effect in the hero
+const typed = document.getElementById('typed');
+const words = ['Flutter apps', 'web products', 'graphics experiments'];
+let wi = 0, ci = 0, deleting = false;
+function typeTick() {
+  const w = words[wi];
+  if (!deleting) {
+    ci++;
+    typed.textContent = w.slice(0, ci);
+    if (ci === w.length) { deleting = true; return setTimeout(typeTick, 1400); }
+    setTimeout(typeTick, 90);
+  } else {
+    ci--;
+    typed.textContent = w.slice(0, ci);
+    if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; return setTimeout(typeTick, 300); }
+    setTimeout(typeTick, 40);
+  }
+}
+typeTick();
+
+// 2. Filter project cards
+const filters = document.getElementById('filters');
+filters.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  filters.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  const cat = btn.dataset.cat;
+  document.querySelectorAll('#grid .card').forEach(c => {
+    c.hidden = !(cat === 'all' || c.dataset.cat === cat);
+  });
+});
+
+// 3. 3D tilt on project cards
+document.querySelectorAll('#grid .card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// 4. Reveal sections on scroll
+const revealIO = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('show'); revealIO.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+// 5. Highlight the current section in the nav
+const navLinks = [...document.querySelectorAll('nav a:not(.logo)')];
+const navIO = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach(s => navIO.observe(s));
+
+// 6. Glow that follows the cursor
+const glow = document.getElementById('glow');
+addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// 7. 3D network of nodes linked by lines (runs only if Three.js loaded)
+(function network() {
+  if (typeof THREE === 'undefined') return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg'), antialias: true, alpha: true });
+  } catch (err) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+  camera.position.z = 9;
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const N = innerWidth < 700 ? 40 : 85;
+  const pts = [], vel = [];
+  for (let i = 0; i < N; i++) {
+    pts.push(new THREE.Vector3((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6));
+    vel.push(new THREE.Vector3((Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.012, (Math.random() - 0.5) * 0.012));
+  }
+  const pointPos = new Float32Array(N * 3);
+  const pointGeo = new THREE.BufferGeometry();
+  pointGeo.setAttribute('position', new THREE.BufferAttribute(pointPos, 3));
+  const points = new THREE.Points(pointGeo, new THREE.PointsMaterial({ color: 0x7fbcff, size: 0.07 }));
+
+  const linePos = new Float32Array(N * N * 6);
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+  const lines = new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({ color: 0x2a7fff, transparent: true, opacity: 0.35 }));
+  group.add(points, lines);
+
+  let mx = 0, my = 0;
+  addEventListener('mousemove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+  function update() {
+    for (let i = 0; i < N; i++) {
+      const p = pts[i], v = vel[i];
+      p.add(v);
+      if (Math.abs(p.x) > 7) v.x *= -1;
+      if (Math.abs(p.y) > 4.5) v.y *= -1;
+      if (Math.abs(p.z) > 3) v.z *= -1;
+      pointPos[i * 3] = p.x; pointPos[i * 3 + 1] = p.y; pointPos[i * 3 + 2] = p.z;
+    }
+    pointGeo.attributes.position.needsUpdate = true;
+
+    let seg = 0;
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        if (pts[i].distanceToSquared(pts[j]) < 4.2) {
+          linePos.set([pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z], seg * 6);
+          seg++;
+        }
+      }
+    }
+    lineGeo.setDrawRange(0, seg * 2);
+    lineGeo.attributes.position.needsUpdate = true;
+
+    group.rotation.y += (mx * 0.6 - group.rotation.y) * 0.03 + 0.001;
+    group.rotation.x += (my * 0.4 - group.rotation.x) * 0.03;
+    renderer.render(scene, camera);
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop() { update(); requestAnimationFrame(loop); }
+  if (reduce) update(); else loop();
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+})();
+</script>
+</body>
+</html>
