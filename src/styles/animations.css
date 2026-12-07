@@ -1,0 +1,18 @@
+@keyframes blob-morph {
+  0% { border-radius: 46% 54% 61% 39% / 42% 42% 58% 58%; }
+  50% { border-radius: 58% 42% 44% 56% / 51% 61% 39% 49%; }
+  100% { border-radius: 39% 61% 55% 45% / 60% 39% 61% 40%; }
+}
+@keyframes blob-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
+}
+@keyframes orbit-turn { to { transform: rotateX(68deg) rotate(338deg); } }
+@keyframes orbit-turn-reverse { to { transform: rotateY(65deg) rotate(-332deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes closing-breathe { from { transform: scale(.94) rotate(-7deg); opacity: .6; } to { transform: scale(1.04) rotate(8deg); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .pointer-glow { display: none; }
+}
